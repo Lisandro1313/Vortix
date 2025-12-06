@@ -1,0 +1,14 @@
+import { defineConfig } from 'vite'
+
+export default defineConfig({
+  build: {
+    lib: {
+      entry: 'electron/main.js',
+      formats: ['cjs'],
+    },
+    rollupOptions: {
+      external: ['electron'],
+    },
+    outDir: 'dist-electron',
+  },
+})

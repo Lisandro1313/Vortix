@@ -1,0 +1,78 @@
+{
+  "name": "vortix",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Sistema Inteligente de Monitoreo Eléctrico Industrial",
+  "main": "electron/main.js",
+  "author": "VORTIX Team",
+  "license": "PROPRIETARY",
+  "scripts": {
+    "dev": "concurrently \"npm run dev:react\" \"npm run dev:electron\"",
+    "dev:react": "vite",
+    "dev:electron": "wait-on http://localhost:5173 && electron .",
+    "build": "vite build && electron-builder",
+    "preview": "vite preview",
+    "server": "node server/index.js",
+    "start": "npm run server",
+    "lint": "echo 'Linting not configured yet'",
+    "test": "echo 'Tests not configured yet'"
+  },
+  "dependencies": {
+    "@headlessui/react": "^1.7.19",
+    "bcryptjs": "^2.4.3",
+    "better-sqlite3": "^9.2.2",
+    "chart.js": "^4.5.1",
+    "clsx": "^2.0.0",
+    "cors": "^2.8.5",
+    "date-fns": "^3.0.6",
+    "express": "^4.18.2",
+    "framer-motion": "^10.18.0",
+    "jsonwebtoken": "^9.0.2",
+    "jspdf": "^2.5.2",
+    "jspdf-autotable": "^5.0.2",
+    "lucide-react": "^0.298.0",
+    "react": "^18.2.0",
+    "react-chartjs-2": "^5.3.1",
+    "react-dom": "^18.2.0",
+    "react-grid-layout": "^1.5.2",
+    "react-hot-toast": "^2.6.0",
+    "react-router-dom": "^6.20.0",
+    "recharts": "^2.10.3",
+    "socket.io": "^4.6.1",
+    "socket.io-client": "^4.6.1",
+    "xlsx": "^0.18.5",
+    "zustand": "^4.4.7"
+  },
+  "devDependencies": {
+    "@electron/rebuild": "^4.0.1",
+    "@types/react": "^18.2.43",
+    "@types/react-dom": "^18.2.17",
+    "@vitejs/plugin-react": "^4.2.1",
+    "autoprefixer": "^10.4.16",
+    "concurrently": "^8.2.2",
+    "electron": "^28.0.0",
+    "electron-builder": "^24.9.1",
+    "postcss": "^8.4.32",
+    "tailwindcss": "^3.3.6",
+    "typescript": "^5.3.3",
+    "vite": "^5.0.8",
+    "wait-on": "^7.2.0"
+  },
+  "build": {
+    "appId": "com.vortix.industrial",
+    "productName": "VORTIX",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "dist-electron/**/*",
+      "dist/**/*",
+      "electron/**/*",
+      "server/**/*"
+    ],
+    "win": {
+      "target": "nsis",
+      "icon": "build/icon.ico"
+    }
+  }
+}
